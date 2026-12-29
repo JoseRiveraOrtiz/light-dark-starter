@@ -87,11 +87,10 @@ a:hover { color: var(--color-primary-hover); }
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
   display: grid;
   place-items: center;
-  color: #1E40AF;
+  color: var(--switch-icon);
 }
 .theme-switch[aria-checked="true"] .theme-switch__thumb {
   transform: translateX(24px);
-  color: #1D4ED8;
 }
 .theme-switch__thumb svg { width: 14px; height: 14px; }
 .theme-switch .icon-moon { display: none; }
