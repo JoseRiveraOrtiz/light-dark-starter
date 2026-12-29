@@ -13,6 +13,14 @@
     try { localStorage.setItem(STORAGE_KEY, theme); } catch (e) { /* storage blocked */ }
   }
 
+  // Same rule as the inline head script in index.html: only these values count.
+  function isValid(theme) {
+    return theme === 'light' || theme === 'dark';
+  }
+
+  // Kept in memory as well as storage, so the choice holds even if storage is blocked.
+  var userChose = isValid(getStored());
+
   function apply(theme) {
     root.dataset.theme = theme;
     var toggle = document.getElementById('theme-toggle');
@@ -25,11 +33,12 @@
   document.getElementById('theme-toggle').addEventListener('click', function () {
     var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     apply(next);
+    userChose = true;
     store(next);
   });
 
   // Follow OS changes only while the user hasn't chosen.
   media.addEventListener('change', function (e) {
-    if (!getStored()) apply(e.matches ? 'dark' : 'light');
+    if (!userChose) apply(e.matches ? 'dark' : 'light');
   });
 })();
