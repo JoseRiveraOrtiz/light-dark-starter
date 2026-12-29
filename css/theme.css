@@ -1,0 +1,45 @@
+/* ==========================================================================
+   Theme tokens. Every color in the app must come from these variables;
+   that is what makes dark mode apply across the whole app.
+   Contrast ratios (WCAG 2.1) are noted against bg / surface.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  --color-bg: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #F1F5F9;
+  --color-text: #0F172A;          /* 17.1:1 on bg, 17.9:1 on surface */
+  --color-text-muted: #475569;    /* 7.2:1 on bg, 7.6:1 on surface */
+  --color-border: #E2E8F0;
+  --color-primary: #1D4ED8;       /* 6.4:1 on bg, 6.7:1 on surface */
+  --color-primary-hover: #1E40AF;
+  --color-on-primary: #FFFFFF;    /* 6.7:1 on primary */
+  --color-focus: #2563EB;
+
+  --switch-track: #CBD5E1;
+  --switch-thumb: #FFFFFF;
+
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: #0F172A;
+  --color-surface: #1E293B;
+  --color-surface-2: #273449;
+  --color-text: #E2E8F0;          /* 14.5:1 on bg, 11.8:1 on surface */
+  --color-text-muted: #94A3B8;    /* 6.96:1 on bg, 5.7:1 on surface */
+  --color-border: #334155;
+  --color-primary: #60A5FA;       /* 7.0:1 on bg, 5.7:1 on surface */
+  --color-primary-hover: #93C5FD;
+  --color-on-primary: #0F172A;    /* 7.0:1 on primary */
+  --color-focus: #93C5FD;
+
+  --switch-track: #1D4ED8;
+  --switch-thumb: #E2E8F0;
+
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.3);
+}
